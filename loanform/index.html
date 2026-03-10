@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Quickscan Calculator</title>
+<!-- Montserrat Font -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Montserrat', sans-serif;
+background:#cfe3a9;
+margin:0;
+padding:40px;
+}
+
+.container{
+max-width:1300px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:30px;
+}
+
+.card {
+background:#ffffff;
+border-radius:40px;
+padding:35px;
+min-height: 800px;
+}
+
+.result-card{
+background:#1b8a86;
+color:white;
+}
+
+.step-title{
+margin-top:0;
+color:#05336A;
+font-size: 20px;
+}
+
+.result-card h2{
+color:white;
+}
+
+.step-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: .25rem;
+    letter-spacing: .025em;
+}
+
+.input{
+    width: 100%;
+    height: 50px;
+    border-radius: 30px;
+    border: none;
+    background: #F8F8F8;
+    font-size: 15px;
+    margin-bottom: 18px;
+    padding: 0rem .5rem !important;
+}
+.radio-box{
+    display: flex;
+    align-items: center;
+}
+.radio{
+    width: 100%;
+    height: 30px;
+}
+.radio-row,
+.checkbox-row{
+display:flex;
+gap:25px;
+margin-bottom:15px;
+}
+
+button{
+width:100%;
+padding:16px;
+background:#ff8a00;
+color:white;
+border:none;
+border-radius:40px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff7700;
+}
+.form{
+    margin-top: 20px;
+}
+.result-title{
+font-weight:bold;
+margin-top:18px;
+}
+
+.result-box{
+background:#0e3f73;
+padding:20px;
+border-radius:20px;
+margin-top:25px;
+}
+
+.result-box h3{
+margin-top:0;
+color:white;
+}
+
+.contact-checkbox {
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+@media(max-width:1000px){
+.container{
+grid-template-columns:1fr;
+}
+}
+.icon-box {
+    display: flex;
+    gap: 10px;
+}
+.scope-message{
+    background:#0e3f73;
+    border-radius:12px;
+    margin-top:10px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.scope-icon{
+    width:100px;
+}
+
+.scope-title{
+    margin-top:20px;
+    font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- LEFT FORM -->
+
+<div class="card">
+<div class="icon-box"><svg width="26" height="25" viewBox="0 0 26 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 7V4.25C2 3.52065 2.28973 2.82118 2.80546 2.30546C3.32118 1.78973 4.02065 1.5 4.75 1.5H7.5" stroke="#05336A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M2 18V20.75C2 21.4793 2.28973 22.1788 2.80546 22.6945C3.32118 23.2103 4.02065 23.5 4.75 23.5H7.5" stroke="#05336A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M18.5 1.5H21.25C21.9793 1.5 22.6788 1.78973 23.1945 2.30546C23.7103 2.82118 24 3.52065 24 4.25V7" stroke="#05336A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M18.5 23.5H21.25C21.9793 23.5 22.6788 23.2103 23.1945 22.6945C23.7103 22.1788 24 21.4793 24 20.75V18" stroke="#05336A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M7.5 11.125C7.5 11.6667 7.6067 12.2031 7.814 12.7036C8.0213 13.204 8.32514 13.6588 8.70818 14.0418C9.09123 14.4249 9.54596 14.7287 10.0464 14.936C10.5469 15.1433 11.0833 15.25 11.625 15.25C12.1667 15.25 12.7031 15.1433 13.2036 14.936C13.704 14.7287 14.1588 14.4249 14.5418 14.0418C14.9249 13.6588 15.2287 13.204 15.436 12.7036C15.6433 12.2031 15.75 11.6667 15.75 11.125C15.75 10.031 15.3154 8.98177 14.5418 8.20818C13.7682 7.4346 12.719 7 11.625 7C10.531 7 9.48177 7.4346 8.70818 8.20818C7.9346 8.98177 7.5 10.031 7.5 11.125Z" stroke="#05336A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M18.5 18L15.0625 14.5625" stroke="#05336A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg><h2 class="step-title">Desired financing</h2></div>
+
+<label class="step-label">Object type *</label>
+
+<select class="input">
+<option>Bedrijfsruimte met bedrijfswoning</option>
+<option>Kantoor</option>
+<option>Retail</option>
+</select>
+
+<label class="step-label">Is the property located in the Netherlands?</label>
+
+<div class="radio-row">
+
+<label class="radio-box">
+<input class="radio" type="radio" name="nl" id="yesNL" checked onchange="calculate()">
+Yes
+</label>
+
+<label class="radio-box">
+<input class="radio" type="radio" name="nl" id="noNL" onchange="calculate()">
+No
+</label>
+
+</div>
+
+<div class="checkbox-row">
+<label><input type="checkbox"> For rental</label>
+<label><input type="checkbox" checked>For personal use</label>
+</div>
+
+<label class="step-label">(Appraisal) value</label>
+<input class="input" id="value" placeholder="€ 1.000.000">
+
+<label class="step-label">Desired loan *</label>
+<input class="input" id="loan" placeholder="€ 600.000">
+
+<label class="step-label">Desired term *</label>
+
+<select id="duration" class="input">
+<option value="6.95">5 jaar - tot en met 6.95%</option>
+<option value="6.5">3 jaar - tot en met 6.50%</option>
+</select>
+
+<label class="step-label">Repayment *</label>
+
+<select class="input">
+<option>Make a choice</option>
+<option>Without repayment</option>
+<option>Yes, completely</option>
+<option>Yes, 50%</option>
+</select>
+
+<button onclick="calculate()">Berekenen</button>
+
+</div>
+
+
+<!-- RESULT CARD -->
+<div class="card result-card">
+
+<h2>Resultaat quickscan</h2>
+
+<div id="normalResult">
+
+<div class="result-title">Indicatie financierbaarheid</div>
+<p id="finance">Zeer goed</p>
+
+<div class="result-title">Loan-to-value (LTV)</div>
+<p id="ltv">60%</p>
+
+<div class="result-title">Indicatie rente</div>
+<p id="rate">Tot en met 6,95%</p>
+
+<div class="result-title">Aflossing</div>
+<p>Neem contact met ons op voor een totaalplaatje.</p>
+
+<div class="result-title">Maandelijkse rente</div>
+<p id="monthly">€ 3.475,00</p>
+
+<div class="result-title">Jaarlijkse rente</div>
+<p id="yearly">€ 41.700,00</p>
+
+<div class="result-box">
+
+<h3>Congratulations!!</h3>
+
+<p>
+This financing falls within our framework and is interesting for our investors!
+</p>
+
+</div>
+
+</div>
+
+
+<!-- OUTSIDE NETHERLANDS MESSAGE -->
+
+<div id="outsideMessage" style="display:none;">
+
+<div class="result-box">
+
+    <h3>This financing falls outside our scope</h3>
+
+    <div class="scope-message">
+        <span>Bufr does not finance real estate abroad</span>
+         <img src="neutral-face.png" alt="Neutral Face" class="scope-icon">
+    </div>
+
+    <p class="scope-title">
+        Commercial real estate in the Netherlands?
+    </p>
+
+    <p>
+        Refinancing commercial real estate in the Netherlands can be an option
+        to free up resources for an investment abroad.
+    </p>
+
+    <p class="scope-title">
+        Would you like to know more about this?
+    </p>
+
+    <p>Please contact us.</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CONTACT FORM -->
+
+<div class="card">
+
+<h2>Choose your sequel</h2>
+<p>This result is an indication. Submit your request without obligation and receive a proposal within one business day.</p>
+<div class="contact-checkbox">
+<label class="step-label">I do</label>
+<label><input type="checkbox">submit this financing application</label>
+<label><input type="checkbox" checked>receive information about borrowing</label>
+<label><input type="checkbox" checked>receive the summary</label>
+</div>
+<div class="form">
+<label class="step-label">First name
+</label>
+<input class="input">
+
+<label class="step-label">Surname</label>
+<input class="input">
+
+<label class="step-label">Company name</label>
+<input class="input">
+
+<label class="step-label">Email address</label>
+<input class="input">
+
+<label class="step-label">Phone number</label>
+<input class="input">
+
+<button>Send</button>
+</div>
+</div>
+
+</div>
+
+<script>
+
+function clean(val){
+return parseFloat(val.replace(/[^0-9]/g,'')) || 0;
+}
+
+function calculate(){
+
+let noNL=document.getElementById("noNL").checked;
+
+if(noNL){
+
+document.getElementById("normalResult").style.display="none";
+document.getElementById("outsideMessage").style.display="block";
+return;
+
+}else{
+
+document.getElementById("normalResult").style.display="block";
+document.getElementById("outsideMessage").style.display="none";
+
+}
+
+/* calculation */
+
+let value=clean(document.getElementById("value").value);
+let loan=clean(document.getElementById("loan").value);
+let rate=parseFloat(document.getElementById("duration").value);
+
+if(!value || !loan) return;
+
+let ltv=(loan/value)*100;
+
+let yearly=loan*rate/100;
+let monthly=yearly/12;
+
+document.getElementById("ltv").innerText=ltv.toFixed(0)+"%";
+document.getElementById("monthly").innerText="€ "+monthly.toLocaleString('nl-NL',{minimumFractionDigits:2});
+document.getElementById("yearly").innerText="€ "+yearly.toLocaleString('nl-NL',{minimumFractionDigits:2});
+
+}
+
+</script>
+
+</body>
+</html>
